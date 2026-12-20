@@ -187,7 +187,14 @@
       <span class="mdm-tech__no lat">03</span>
       <div><span class="mdm-tech__code lat" dir="ltr">MDAP™</span><h3 class="mdm-tech__name"><%= t('content.mdm_mdap_name') %></h3><%= mdm_sub.('mdm_mdap_sub') %></div>
     </header>
-    <p class="mdm-tech__intro"><%= t('content.mdm_mdap_p') %></p>
+    <div class="mdm-tech__split mdm-tech__split--result">
+      <p class="mdm-tech__intro"><%= t('content.mdm_mdap_p') %></p>
+      <div class="mdm-result">
+        <span class="mdm-result__label"><%= t('content.mdm_mdap_label') %></span>
+        <b class="mdm-result__value"><%= t('content.mdm_mdap_result') %></b>
+        <span class="mdm-result__note"><%= t('content.mdm_mdap_note') %></span>
+      </div>
+    </div>
   </article>
 
   <div class="mdm-stages">
