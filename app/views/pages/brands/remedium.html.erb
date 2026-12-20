@@ -118,15 +118,91 @@
 
 
 
-<section class="section"><div class="container">
+<%# MDM technology (client doc "شرح تقنية MDM مع الصور", Dec 2026): intro + circle diagram, the three
+    technologies (MBMT, DMCT with the DVS/BDDE table, MDAP) and the production stages.
+    Images: public/assets/img/mdm (white-background diagrams, framed in .mdm-fig). Styles: site.css "MDM technology". %>
+<% mdm_img = ->(file) { static_asset("/assets/img/mdm/#{file}") } %>
+<% mdm_sub = ->(key) { v = t("content.#{key}"); v.present? ? content_tag(:p, v, class: "mdm-tech__sub lat", dir: "ltr") : "".html_safe } %>
+<section class="section mdm" id="mdm"><div class="container">
 
 <div class="sec-head">
   <span class="eyebrow"><i></i><%= t('content.brands_143') %></span>
   <h2 class="sec-title"><%= t('content.brands_144') %></h2>
-
 </div>
-  <div class="grid grid-3">
-    <div class="card"><h4 class="card__title"><%= t('content.brands_145') %></h4><p><%= t('content.brands_146') %></p></div><div class="card"><h4 class="card__title"><%= t('content.brands_147') %></h4><p><%= t('content.brands_148') %></p></div><div class="card"><h4 class="card__title"><%= t('content.brands_149') %></h4><p><%= t('content.brands_150') %></p></div>
+
+  <div class="mdm__intro">
+    <figure class="mdm__circle"><img src="<%= mdm_img.("mdm-circle.webp") %>" width="708" height="709" loading="lazy" alt="<%= t('content.mdm_circle_alt') %>"></figure>
+    <div class="mdm__intro-text">
+      <p class="mdm__lead"><%= t('content.mdm_intro') %></p>
+      <span class="mdm__jump-label"><%= t('content.mdm_jump') %></span>
+      <ol class="mdm__jump">
+        <li><a href="#mdm-mbmt"><b class="lat" dir="ltr">MBMT™</b><span><%= t('content.mdm_mbmt_name') %></span></a></li>
+        <li><a href="#mdm-dmct"><b class="lat" dir="ltr">DMCT™</b><span><%= t('content.mdm_dmct_name') %></span></a></li>
+        <li><a href="#mdm-mdap"><b class="lat" dir="ltr">MDAP™</b><span><%= t('content.mdm_mdap_name') %></span></a></li>
+      </ol>
+    </div>
+  </div>
+
+  <article class="mdm-tech" id="mdm-mbmt">
+    <header class="mdm-tech__head">
+      <span class="mdm-tech__no lat">01</span>
+      <div><span class="mdm-tech__code lat" dir="ltr">MBMT™</span><h3 class="mdm-tech__name"><%= t('content.mdm_mbmt_name') %></h3><%= mdm_sub.('mdm_mbmt_sub') %></div>
+    </header>
+    <div class="mdm-tech__split">
+      <div class="mdm-tech__text">
+        <p><%= t('content.mdm_mbmt_p1') %></p>
+        <figure class="mdm-fig mdm-fig--wide"><img src="<%= mdm_img.("mbmt-beads.webp") %>" width="1275" height="463" loading="lazy" alt="<%= t('content.mdm_mbmt_beads_alt') %>"><figcaption><%= t('content.mdm_mbmt_beads_cap') %></figcaption></figure>
+        <p><%= t('content.mdm_mbmt_p2') %></p>
+      </div>
+      <figure class="mdm-fig mdm-fig--photo"><img src="<%= mdm_img.("mbmt-viscosity.webp") %>" width="798" height="600" loading="lazy" alt="<%= t('content.mdm_visc_alt') %>"><figcaption><%= t('content.mdm_visc_cap') %></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="mdm-tech" id="mdm-dmct">
+    <header class="mdm-tech__head">
+      <span class="mdm-tech__no lat">02</span>
+      <div><span class="mdm-tech__code lat" dir="ltr">DMCT™</span><h3 class="mdm-tech__name"><%= t('content.mdm_dmct_name') %></h3><%= mdm_sub.('mdm_dmct_sub') %></div>
+    </header>
+    <p class="mdm-tech__intro"><%= t('content.mdm_dmct_p') %></p>
+    <div class="mdm-cmp-wrap">
+      <table class="mdm-cmp">
+        <caption class="sr-only"><%= t('content.mdm_tbl_caption') %></caption>
+        <thead><tr><th scope="col"><%= t('content.mdm_tbl_prop') %></th><th scope="col" class="mdm-cmp__dvs lat" dir="ltr">DVS</th><th scope="col" class="mdm-cmp__bdde lat" dir="ltr">BDDE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><%= t('content.mdm_row_name') %></th><td class="lat" dir="ltr">Divinyl Sulfone</td><td class="lat" dir="ltr">1,4-Butanediol diglycidyl ether</td></tr>
+          <tr class="mdm-cmp__img-row"><th scope="row"><%= t('content.mdm_row_structure') %></th><td><img src="<%= mdm_img.("dvs-structure.webp") %>" width="483" height="237" loading="lazy" alt="<%= t('content.mdm_dvs_structure_alt') %>"></td><td><img src="<%= mdm_img.("bdde-structure.webp") %>" width="849" height="218" loading="lazy" alt="<%= t('content.mdm_bdde_structure_alt') %>"></td></tr>
+          <tr><th scope="row"><%= t('content.mdm_row_weight') %></th><td><%= t('content.mdm_dvs_weight') %></td><td><%= t('content.mdm_bdde_weight') %></td></tr>
+          <tr><th scope="row"><%= t('content.mdm_row_length') %></th><td><%= t('content.mdm_dvs_length') %></td><td><%= t('content.mdm_bdde_length') %></td></tr>
+          <tr><th scope="row"><%= t('content.mdm_row_units') %></th><td><%= t('content.mdm_dvs_units') %></td><td><%= t('content.mdm_bdde_units') %></td></tr>
+          <tr><th scope="row"><%= t('content.mdm_row_process') %></th><td><%= t('content.mdm_dvs_process') %></td><td><%= t('content.mdm_bdde_process') %></td></tr>
+          <tr><th scope="row"><%= t('content.mdm_row_degree') %></th><td><%= t('content.mdm_dvs_degree') %></td><td><%= t('content.mdm_bdde_degree') %></td></tr>
+          <tr class="mdm-cmp__img-row mdm-cmp__img-row--pattern"><th scope="row"><%= t('content.mdm_row_pattern') %></th><td><img src="<%= mdm_img.("dvs-crosslink.webp") %>" width="399" height="363" loading="lazy" alt="<%= t('content.mdm_dvs_pattern_alt') %>"></td><td><img src="<%= mdm_img.("bdde-crosslink.webp") %>" width="395" height="352" loading="lazy" alt="<%= t('content.mdm_bdde_pattern_alt') %>"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="mdm-tech" id="mdm-mdap">
+    <header class="mdm-tech__head">
+      <span class="mdm-tech__no lat">03</span>
+      <div><span class="mdm-tech__code lat" dir="ltr">MDAP™</span><h3 class="mdm-tech__name"><%= t('content.mdm_mdap_name') %></h3><%= mdm_sub.('mdm_mdap_sub') %></div>
+    </header>
+    <div class="mdm-tech__split mdm-tech__split--result">
+      <p class="mdm-tech__intro"><%= t('content.mdm_mdap_p') %></p>
+      <div class="mdm-result">
+        <span class="mdm-result__label"><%= t('content.mdm_mdap_label') %></span>
+        <b class="mdm-result__value"><%= t('content.mdm_mdap_result') %></b>
+        <span class="mdm-result__note"><%= t('content.mdm_mdap_note') %></span>
+      </div>
+    </div>
+  </article>
+
+  <div class="mdm-stages">
+    <h3 class="mdm-stages__title"><%= t('content.mdm_stages_title') %></h3>
+    <div class="mdm-stages__scroll" tabindex="0" role="region" aria-label="<%= t('content.mdm_stages_title') %>">
+      <img src="<%= mdm_img.("mdm-process.webp") %>" width="2025" height="426" loading="lazy" alt="<%= t('content.mdm_stages_alt') %>">
+    </div>
+    <p class="mdm-stages__hint"><%= t('content.mdm_stages_hint') %></p>
   </div>
 </div></section>
 
