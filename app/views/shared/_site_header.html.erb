@@ -3,7 +3,7 @@
 <header class="site-header">
   <div class="site-header__inner">
     <a class="logo logo--brand" href="<%= locale_path("") %>">
-      <span class="logo__mark logo__mark--img"><img src="/assets/img/logo-mark.webp" width="74" height="112" alt="" aria-hidden="true"></span>
+      <span class="logo__mark logo__mark--img"><img src="<%= static_asset("/assets/img/logo-mark-2026.webp") %>" width="161" height="224" alt="" aria-hidden="true"></span>
       <%# same lockup as the home pages: two-tone name + the other language beneath %>
       <span class="logo__stack"><% if I18n.locale == :ar %><span class="logo__text"><span class="logo__r">جذور</span> <span class="logo__u">الجمال</span></span><i class="logo__sub" lang="en" dir="ltr">BEAUTY ROOTS</i><% else %><span class="logo__text"><span class="logo__u">BEAUTY</span> <span class="logo__r">ROOTS</span></span><i class="logo__sub" lang="ar" dir="rtl">جذور الجمال</i><% end %></span>
     </a>
