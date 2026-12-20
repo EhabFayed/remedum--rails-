@@ -1931,6 +1931,11 @@ html.srch-locked .wa-float{opacity:0;pointer-events:none}
 .fpoint--subq{--c:var(--fm-subq)}
 .fpoint--duo{--c:var(--fm-mid)}
 .fpoint--duo .fpoint__dot{background:linear-gradient(135deg,var(--fm-mid) 0 50%,var(--fm-subq) 50% 100%)}
+/* lips: Fine + Mid */
+.fpoint--duo-fm{--c:var(--fm-fine)}
+.fpoint--duo-fm .fpoint__dot{background:linear-gradient(135deg,var(--fm-fine) 0 50%,var(--fm-mid) 50% 100%)}
+.fregion--duo-fm{color:var(--fm-fine)}
+.fregion--duo{color:var(--fm-mid)}
 .fregion--fine{color:var(--fm-fine)}
 .fregion--mid{color:var(--fm-mid)}
 .fregion--subq{color:var(--fm-subq)}

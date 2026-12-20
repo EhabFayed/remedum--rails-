@@ -126,13 +126,13 @@
   };
 
   var FACE_PRODUCTS = IS_AR ? {
-    fine: { name: 'ReMedium® Fine', depth: 'حقن سطحي', months: [9, 12], img: FACE_IMGS.fine },
-    mid: { name: 'ReMedium® Mid', depth: 'حقن متوسط العمق', months: [12, 18], img: FACE_IMGS.mid },
-    subq: { name: 'ReMedium® Sub-Q', depth: 'حقن عميق تحت الجلد', months: [18, 24], img: FACE_IMGS.subq }
+    fine: { name: 'ReMedium® Fine', depth: 'مستوى الحقن: الأدمة', months: [9, 12], img: FACE_IMGS.fine },
+    mid: { name: 'ReMedium® Mid', depth: 'مستوى الحقن: تحت الجلد', months: [12, 18], img: FACE_IMGS.mid },
+    subq: { name: 'ReMedium® Sub-Q', depth: 'مستوى الحقن: تحت الجلد العميق', months: [18, 24], img: FACE_IMGS.subq }
   } : {
-    fine: { name: 'ReMedium Fine', depth: 'Superficial placement', months: [9, 12], img: FACE_IMGS.fine },
-    mid: { name: 'ReMedium Mid', depth: 'Mid-depth placement', months: [12, 18], img: FACE_IMGS.mid },
-    subq: { name: 'ReMedium Sub-Q', depth: 'Deep, sub-Q placement', months: [18, 24], img: FACE_IMGS.subq }
+    fine: { name: 'ReMedium Fine', depth: 'Injection level: dermis', months: [9, 12], img: FACE_IMGS.fine },
+    mid: { name: 'ReMedium Mid', depth: 'Injection level: subcutaneous', months: [12, 18], img: FACE_IMGS.mid },
+    subq: { name: 'ReMedium Sub-Q', depth: 'Injection level: deep subcutaneous', months: [18, 24], img: FACE_IMGS.subq }
   };
   var DUR_MAX = 24; /* months — the end of the scale drawn in the popup */
 
@@ -147,114 +147,174 @@
   };
 
   var FACE_POINTS = IS_AR ? {
-    forehead: {
+    glabella: {
       zone: 'أعلى الوجه',
-      title: 'خطوط الجبهة',
-      text: 'خطوط أفقية تبقى ظاهرة والوجه في وضع الراحة. تُحقن سطحيًا فيخفّ الخط دون إضافة وزن لأعلى الوجه.',
+      title: 'بين الحاجبين',
+      text: 'خطوط عمودية بين الحاجبين تظهر مع العبوس، وقد تبقى ظاهرة والوجه في وضع الراحة.',
       products: ['fine']
     },
     temple: {
       zone: 'أعلى الوجه',
-      title: 'الأصداغ',
-      text: 'فراغ في منطقة الصدغ يضيّق الثلث العلوي ويجعل محيط العين يبدو مرهقًا. يُعاد بناؤه بحقن عميق داعم.',
-      products: ['subq']
+      title: 'الصدغان',
+      text: 'فراغ في منطقة الصدغ يضيّق الثلث العلوي من الوجه ويمنح محيط العين مظهرًا مرهقًا، ويُعاد ملؤه لاستعادة الامتلاء الطبيعي.',
+      products: ['mid', 'subq']
     },
-    periorbital: {
+    crowsfeet: {
       zone: 'محيط العين',
-      title: 'الخطوط حول العين',
-      text: 'خطوط دقيقة تتفرّع من الزاوية الخارجية للعين. الجلد هنا الأرقّ في الوجه، لذا يأخذ أخفّ جل في التشكيلة.',
+      title: 'التجاعيد عند طرف العين',
+      text: 'خطوط دقيقة تتفرّع من الزاوية الخارجية للعين، حيث الجلد من الأرق في الوجه.',
       products: ['fine']
+    },
+    nose: {
+      zone: 'منتصف الوجه',
+      title: 'الأنف',
+      text: 'تحسين استقامة جسر الأنف وتوازن ملامحه دون جراحة.',
+      products: ['mid', 'subq']
+    },
+    cheekbone: {
+      zone: 'منتصف الوجه',
+      title: 'عظام الوجنتين',
+      text: 'إبراز عظام الوجنتين ودعمها، فهي الأساس الذي يرتكز عليه أسفل الوجه.',
+      products: ['subq']
     },
     cheek: {
       zone: 'منتصف الوجه',
       title: 'الخدود',
-      text: 'فقدان الحجم والتحديد فوق عظمة الخد. الحقن العميق هنا يعيد الدعامة التي يرتكز عليها أسفل الوجه كله.',
-      products: ['subq']
-    },
-    smile: {
-      zone: 'منتصف الوجه',
-      title: 'خطوط الابتسامة',
-      text: 'الطية الأنفية الشفوية الممتدة من الأنف إلى زاوية الفم. تُملأ بعمق متوسط فتخفّ الطية ويبقى التعبير طبيعيًا.',
+      text: 'استعادة امتلاء الخدود وانحنائها الناعم في منتصف الوجه.',
       products: ['mid']
+    },
+    nasolabial: {
+      zone: 'منتصف الوجه',
+      title: 'الخطوط الأنفية الشفوية',
+      text: 'الطية الممتدة من جانب الأنف إلى زاوية الفم، تُملأ فتخفّ الطية ويبقى التعبير طبيعيًا.',
+      products: ['mid', 'subq']
+    },
+    perioral: {
+      zone: 'حول الفم',
+      title: 'المنطقة حول الفم',
+      text: 'خطوط دقيقة حول الفم وفوق الشفة العليا، تحتاج جلًا خفيفًا ينسجم مع حركة الفم.',
+      products: ['fine']
+    },
+    corners: {
+      zone: 'حول الفم',
+      title: 'زوايا الشفاه',
+      text: 'رفع زوايا الفم المنخفضة التي تمنح الوجه مظهرًا حزينًا أو متعبًا.',
+      products: ['fine']
     },
     lips: {
-      zone: 'أسفل الوجه',
+      zone: 'حول الفم',
       title: 'الشفاه',
-      text: 'تحديد حواف الشفة، وترطيب جسمها، وتوازن النسبة بين الشفة العلوية والسفلية.',
-      products: ['mid']
+      text: 'تحديد حواف الشفة، وترطيب جسمها، وتوازن النسبة بين الشفة العليا والسفلى.',
+      products: ['fine', 'mid']
     },
-    jaw: {
+    marionette: {
       zone: 'أسفل الوجه',
-      title: 'خط الفك',
-      text: 'زاوية فك محددة وانتقال أنظف نحو الرقبة — يُبنى بأكثر منتجات التشكيلة دعمًا.',
-      products: ['subq']
+      title: 'خطوط الماريونيت',
+      text: 'خطوط تمتد من زاويتي الفم نحو الذقن، تُملأ لتخفيف مظهر التعب وتنعيم الانتقال نحو الذقن.',
+      products: ['mid', 'subq']
     },
     chin: {
       zone: 'أسفل الوجه',
       title: 'الذقن',
-      text: 'إبراز وتوازن الثلث السفلي. العمق المتوسط يهذّب الملامح، ويُستخدم الحقن العميق حين يحتاج الذقن إبرازًا حقيقيًا.',
-      products: ['mid', 'subq']
+      text: 'إبراز الذقن وتوازن الثلث السفلي من الوجه.',
+      products: ['subq']
     },
-    neck: {
-      zone: 'الرقبة',
-      title: 'خطوط الرقبة',
-      text: 'خطوط الرقبة الأفقية، تُعالج بأخفّ المنتجات لأن الجلد هنا رقيق ودائم الحركة.',
-      products: ['fine']
+    jaw: {
+      zone: 'أسفل الوجه',
+      title: 'خط الفك',
+      text: 'زاوية فك محددة وانتقال أوضح نحو الرقبة.',
+      products: ['subq']
+    },
+    contour: {
+      zone: 'إطار الوجه',
+      title: 'محيط الوجه',
+      text: 'تحديد الإطار الخارجي للوجه من الوجنتين حتى الفك لملامح أوضح وأكثر تناسقًا.',
+      products: ['subq']
     }
   } : {
-    forehead: {
-      zone: 'Upper Face',
-      title: 'Forehead Lines',
-      text: 'Horizontal lines that stay visible when the face is at rest. Placed superficially, so the line softens without adding weight to the upper face.',
+    glabella: {
+      zone: 'Upper face',
+      title: 'Between the brows',
+      text: 'Vertical lines between the brows that appear when frowning and can stay visible with the face at rest.',
       products: ['fine']
     },
     temple: {
-      zone: 'Upper Face',
+      zone: 'Upper face',
       title: 'Temples',
-      text: 'Hollowing at the temple that narrows the upper third and makes the eye area look tired. Rebuilt with a deep, structural placement.',
-      products: ['subq']
-    },
-    periorbital: {
-      zone: 'Eye Area',
-      title: 'Peri-orbital Lines',
-      text: 'Fine lines fanning out from the outer corner of the eye. The skin here is the thinnest on the face, so it takes the lightest gel in the range.',
-      products: ['fine']
-    },
-    cheek: {
-      zone: 'Mid Face',
-      title: 'Cheeks',
-      text: 'Loss of volume and definition over the cheekbone. Deep placement here restores the support that everything in the lower face rests on.',
-      products: ['subq']
-    },
-    smile: {
-      zone: 'Mid Face',
-      title: 'Smile Lines',
-      text: 'The nasolabial fold running from the nose to the corner of the mouth. Filled at mid depth so the fold softens and the expression stays natural.',
-      products: ['mid']
-    },
-    lips: {
-      zone: 'Lower Face',
-      title: 'Lips',
-      text: 'Definition of the lip border, hydration of the body, and balanced proportion between the upper and lower lip.',
-      products: ['mid']
-    },
-    jaw: {
-      zone: 'Lower Face',
-      title: 'Jawline',
-      text: 'A defined jaw angle and a cleaner transition into the neck — built with the most structural product in the range.',
-      products: ['subq']
-    },
-    chin: {
-      zone: 'Lower Face',
-      title: 'Chin',
-      text: 'Projection and balance of the lower third. Mid depth refines the contour; sub-Q is used when the chin needs real projection.',
+      text: 'Hollowing at the temples narrows the upper third of the face and makes the eye area look tired; it is refilled to restore natural fullness.',
       products: ['mid', 'subq']
     },
-    neck: {
-      zone: 'Neck',
-      title: 'Neck Lines',
-      text: 'Horizontal neck lines, treated with the lightest product because the skin here is thin and constantly in motion.',
+    crowsfeet: {
+      zone: 'Eye area',
+      title: 'Crow\'s feet',
+      text: 'Fine lines fanning out from the outer corner of the eye, where the skin is among the thinnest on the face.',
       products: ['fine']
+    },
+    nose: {
+      zone: 'Mid face',
+      title: 'Nose',
+      text: 'Refining the line of the nasal bridge and the balance of its profile without surgery.',
+      products: ['mid', 'subq']
+    },
+    cheekbone: {
+      zone: 'Mid face',
+      title: 'Cheekbones',
+      text: 'Projecting and supporting the cheekbones, the framework the lower face rests on.',
+      products: ['subq']
+    },
+    cheek: {
+      zone: 'Mid face',
+      title: 'Cheeks',
+      text: 'Restoring fullness and a soft curve to the cheeks in the mid face.',
+      products: ['mid']
+    },
+    nasolabial: {
+      zone: 'Mid face',
+      title: 'Nasolabial folds',
+      text: 'The fold running from the side of the nose to the corner of the mouth, filled so it softens while the expression stays natural.',
+      products: ['mid', 'subq']
+    },
+    perioral: {
+      zone: 'Around the mouth',
+      title: 'Around the mouth',
+      text: 'Fine lines around the mouth and above the upper lip, which need a light gel that moves with the mouth.',
+      products: ['fine']
+    },
+    corners: {
+      zone: 'Around the mouth',
+      title: 'Mouth corners',
+      text: 'Lifting downturned mouth corners that make the face look sad or tired.',
+      products: ['fine']
+    },
+    lips: {
+      zone: 'Around the mouth',
+      title: 'Lips',
+      text: 'Defining the lip border, hydrating the body of the lip and balancing the upper and lower lip.',
+      products: ['fine', 'mid']
+    },
+    marionette: {
+      zone: 'Lower face',
+      title: 'Marionette lines',
+      text: 'Lines running from the corners of the mouth towards the chin, filled to soften a tired look and smooth the transition to the chin.',
+      products: ['mid', 'subq']
+    },
+    chin: {
+      zone: 'Lower face',
+      title: 'Chin',
+      text: 'Projecting the chin and balancing the lower third of the face.',
+      products: ['subq']
+    },
+    jaw: {
+      zone: 'Lower face',
+      title: 'Jawline',
+      text: 'A defined jaw angle and a cleaner transition into the neck.',
+      products: ['subq']
+    },
+    contour: {
+      zone: 'Face frame',
+      title: 'Face contour',
+      text: 'Defining the outer frame of the face from the cheekbones to the jaw for clearer, more balanced features.',
+      products: ['subq']
     }
   };
 

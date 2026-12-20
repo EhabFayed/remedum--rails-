@@ -223,13 +223,13 @@
   };
 
   var FACE_PRODUCTS = IS_AR ? {
-    fine: { name: 'ReMedium® Fine', depth: 'حقن سطحي', months: [9, 12], img: FACE_IMGS.fine },
-    mid: { name: 'ReMedium® Mid', depth: 'حقن متوسط العمق', months: [12, 18], img: FACE_IMGS.mid },
-    subq: { name: 'ReMedium® Sub-Q', depth: 'حقن عميق تحت الجلد', months: [18, 24], img: FACE_IMGS.subq }
+    fine: { name: 'ReMedium® Fine', depth: 'مستوى الحقن: الأدمة', months: [9, 12], img: FACE_IMGS.fine },
+    mid: { name: 'ReMedium® Mid', depth: 'مستوى الحقن: تحت الجلد', months: [12, 18], img: FACE_IMGS.mid },
+    subq: { name: 'ReMedium® Sub-Q', depth: 'مستوى الحقن: تحت الجلد العميق', months: [18, 24], img: FACE_IMGS.subq }
   } : {
-    fine: { name: 'ReMedium Fine', depth: 'Superficial placement', months: [9, 12], img: FACE_IMGS.fine },
-    mid: { name: 'ReMedium Mid', depth: 'Mid-depth placement', months: [12, 18], img: FACE_IMGS.mid },
-    subq: { name: 'ReMedium Sub-Q', depth: 'Deep, sub-Q placement', months: [18, 24], img: FACE_IMGS.subq }
+    fine: { name: 'ReMedium Fine', depth: 'Injection level: dermis', months: [9, 12], img: FACE_IMGS.fine },
+    mid: { name: 'ReMedium Mid', depth: 'Injection level: subcutaneous', months: [12, 18], img: FACE_IMGS.mid },
+    subq: { name: 'ReMedium Sub-Q', depth: 'Injection level: deep subcutaneous', months: [18, 24], img: FACE_IMGS.subq }
   };
   var DUR_MAX = 24; /* months — the end of the scale drawn in the popup */
 
@@ -244,137 +244,215 @@
   };
 
   var FACE_POINTS = IS_AR ? {
-    forehead: {
+    glabella: {
       zone: 'أعلى الوجه',
-      title: 'خطوط الجبهة',
-      text: 'خطوط أفقية تبقى ظاهرة والوجه في وضع الراحة. تُحقن سطحيًا فيخفّ الخط دون إضافة وزن لأعلى الوجه.',
+      title: 'بين الحاجبين',
+      text: 'خطوط عمودية بين الحاجبين تظهر مع العبوس، وقد تبقى ظاهرة والوجه في وضع الراحة.',
       products: ['fine']
     },
     temple: {
       zone: 'أعلى الوجه',
-      title: 'الأصداغ',
-      text: 'فراغ في منطقة الصدغ يضيّق الثلث العلوي ويجعل محيط العين يبدو مرهقًا. يُعاد بناؤه بحقن عميق داعم.',
-      products: ['subq']
+      title: 'الصدغان',
+      text: 'فراغ في منطقة الصدغ يضيّق الثلث العلوي من الوجه ويمنح محيط العين مظهرًا مرهقًا، ويُعاد ملؤه لاستعادة الامتلاء الطبيعي.',
+      products: ['mid', 'subq']
     },
-    periorbital: {
+    crowsfeet: {
       zone: 'محيط العين',
-      title: 'الخطوط حول العين',
-      text: 'خطوط دقيقة تتفرّع من الزاوية الخارجية للعين. الجلد هنا الأرقّ في الوجه، لذا يأخذ أخفّ جل في التشكيلة.',
+      title: 'التجاعيد عند طرف العين',
+      text: 'خطوط دقيقة تتفرّع من الزاوية الخارجية للعين، حيث الجلد من الأرق في الوجه.',
       products: ['fine']
+    },
+    nose: {
+      zone: 'منتصف الوجه',
+      title: 'الأنف',
+      text: 'تحسين استقامة جسر الأنف وتوازن ملامحه دون جراحة.',
+      products: ['mid', 'subq']
+    },
+    cheekbone: {
+      zone: 'منتصف الوجه',
+      title: 'عظام الوجنتين',
+      text: 'إبراز عظام الوجنتين ودعمها، فهي الأساس الذي يرتكز عليه أسفل الوجه.',
+      products: ['subq']
     },
     cheek: {
       zone: 'منتصف الوجه',
       title: 'الخدود',
-      text: 'فقدان الحجم والتحديد فوق عظمة الخد. الحقن العميق هنا يعيد الدعامة التي يرتكز عليها أسفل الوجه كله.',
-      products: ['subq']
-    },
-    smile: {
-      zone: 'منتصف الوجه',
-      title: 'خطوط الابتسامة',
-      text: 'الطية الأنفية الشفوية الممتدة من الأنف إلى زاوية الفم. تُملأ بعمق متوسط فتخفّ الطية ويبقى التعبير طبيعيًا.',
+      text: 'استعادة امتلاء الخدود وانحنائها الناعم في منتصف الوجه.',
       products: ['mid']
+    },
+    nasolabial: {
+      zone: 'منتصف الوجه',
+      title: 'الخطوط الأنفية الشفوية',
+      text: 'الطية الممتدة من جانب الأنف إلى زاوية الفم، تُملأ فتخفّ الطية ويبقى التعبير طبيعيًا.',
+      products: ['mid', 'subq']
+    },
+    perioral: {
+      zone: 'حول الفم',
+      title: 'المنطقة حول الفم',
+      text: 'خطوط دقيقة حول الفم وفوق الشفة العليا، تحتاج جلًا خفيفًا ينسجم مع حركة الفم.',
+      products: ['fine']
+    },
+    corners: {
+      zone: 'حول الفم',
+      title: 'زوايا الشفاه',
+      text: 'رفع زوايا الفم المنخفضة التي تمنح الوجه مظهرًا حزينًا أو متعبًا.',
+      products: ['fine']
     },
     lips: {
-      zone: 'أسفل الوجه',
+      zone: 'حول الفم',
       title: 'الشفاه',
-      text: 'تحديد حواف الشفة، وترطيب جسمها، وتوازن النسبة بين الشفة العلوية والسفلية.',
-      products: ['mid']
+      text: 'تحديد حواف الشفة، وترطيب جسمها، وتوازن النسبة بين الشفة العليا والسفلى.',
+      products: ['fine', 'mid']
     },
-    jaw: {
+    marionette: {
       zone: 'أسفل الوجه',
-      title: 'خط الفك',
-      text: 'زاوية فك محددة وانتقال أنظف نحو الرقبة — يُبنى بأكثر منتجات التشكيلة دعمًا.',
-      products: ['subq']
+      title: 'خطوط الماريونيت',
+      text: 'خطوط تمتد من زاويتي الفم نحو الذقن، تُملأ لتخفيف مظهر التعب وتنعيم الانتقال نحو الذقن.',
+      products: ['mid', 'subq']
     },
     chin: {
       zone: 'أسفل الوجه',
       title: 'الذقن',
-      text: 'إبراز وتوازن الثلث السفلي. العمق المتوسط يهذّب الملامح، ويُستخدم الحقن العميق حين يحتاج الذقن إبرازًا حقيقيًا.',
-      products: ['mid', 'subq']
+      text: 'إبراز الذقن وتوازن الثلث السفلي من الوجه.',
+      products: ['subq']
     },
-    neck: {
-      zone: 'الرقبة',
-      title: 'خطوط الرقبة',
-      text: 'خطوط الرقبة الأفقية، تُعالج بأخفّ المنتجات لأن الجلد هنا رقيق ودائم الحركة.',
-      products: ['fine']
+    jaw: {
+      zone: 'أسفل الوجه',
+      title: 'خط الفك',
+      text: 'زاوية فك محددة وانتقال أوضح نحو الرقبة.',
+      products: ['subq']
+    },
+    contour: {
+      zone: 'إطار الوجه',
+      title: 'محيط الوجه',
+      text: 'تحديد الإطار الخارجي للوجه من الوجنتين حتى الفك لملامح أوضح وأكثر تناسقًا.',
+      products: ['subq']
     }
   } : {
-    forehead: {
-      zone: 'Upper Face',
-      title: 'Forehead Lines',
-      text: 'Horizontal lines that stay visible when the face is at rest. Placed superficially, so the line softens without adding weight to the upper face.',
+    glabella: {
+      zone: 'Upper face',
+      title: 'Between the brows',
+      text: 'Vertical lines between the brows that appear when frowning and can stay visible with the face at rest.',
       products: ['fine']
     },
     temple: {
-      zone: 'Upper Face',
+      zone: 'Upper face',
       title: 'Temples',
-      text: 'Hollowing at the temple that narrows the upper third and makes the eye area look tired. Rebuilt with a deep, structural placement.',
-      products: ['subq']
-    },
-    periorbital: {
-      zone: 'Eye Area',
-      title: 'Peri-orbital Lines',
-      text: 'Fine lines fanning out from the outer corner of the eye. The skin here is the thinnest on the face, so it takes the lightest gel in the range.',
-      products: ['fine']
-    },
-    cheek: {
-      zone: 'Mid Face',
-      title: 'Cheeks',
-      text: 'Loss of volume and definition over the cheekbone. Deep placement here restores the support that everything in the lower face rests on.',
-      products: ['subq']
-    },
-    smile: {
-      zone: 'Mid Face',
-      title: 'Smile Lines',
-      text: 'The nasolabial fold running from the nose to the corner of the mouth. Filled at mid depth so the fold softens and the expression stays natural.',
-      products: ['mid']
-    },
-    lips: {
-      zone: 'Lower Face',
-      title: 'Lips',
-      text: 'Definition of the lip border, hydration of the body, and balanced proportion between the upper and lower lip.',
-      products: ['mid']
-    },
-    jaw: {
-      zone: 'Lower Face',
-      title: 'Jawline',
-      text: 'A defined jaw angle and a cleaner transition into the neck — built with the most structural product in the range.',
-      products: ['subq']
-    },
-    chin: {
-      zone: 'Lower Face',
-      title: 'Chin',
-      text: 'Projection and balance of the lower third. Mid depth refines the contour; sub-Q is used when the chin needs real projection.',
+      text: 'Hollowing at the temples narrows the upper third of the face and makes the eye area look tired; it is refilled to restore natural fullness.',
       products: ['mid', 'subq']
     },
-    neck: {
-      zone: 'Neck',
-      title: 'Neck Lines',
-      text: 'Horizontal neck lines, treated with the lightest product because the skin here is thin and constantly in motion.',
+    crowsfeet: {
+      zone: 'Eye area',
+      title: 'Crow\'s feet',
+      text: 'Fine lines fanning out from the outer corner of the eye, where the skin is among the thinnest on the face.',
       products: ['fine']
+    },
+    nose: {
+      zone: 'Mid face',
+      title: 'Nose',
+      text: 'Refining the line of the nasal bridge and the balance of its profile without surgery.',
+      products: ['mid', 'subq']
+    },
+    cheekbone: {
+      zone: 'Mid face',
+      title: 'Cheekbones',
+      text: 'Projecting and supporting the cheekbones, the framework the lower face rests on.',
+      products: ['subq']
+    },
+    cheek: {
+      zone: 'Mid face',
+      title: 'Cheeks',
+      text: 'Restoring fullness and a soft curve to the cheeks in the mid face.',
+      products: ['mid']
+    },
+    nasolabial: {
+      zone: 'Mid face',
+      title: 'Nasolabial folds',
+      text: 'The fold running from the side of the nose to the corner of the mouth, filled so it softens while the expression stays natural.',
+      products: ['mid', 'subq']
+    },
+    perioral: {
+      zone: 'Around the mouth',
+      title: 'Around the mouth',
+      text: 'Fine lines around the mouth and above the upper lip, which need a light gel that moves with the mouth.',
+      products: ['fine']
+    },
+    corners: {
+      zone: 'Around the mouth',
+      title: 'Mouth corners',
+      text: 'Lifting downturned mouth corners that make the face look sad or tired.',
+      products: ['fine']
+    },
+    lips: {
+      zone: 'Around the mouth',
+      title: 'Lips',
+      text: 'Defining the lip border, hydrating the body of the lip and balancing the upper and lower lip.',
+      products: ['fine', 'mid']
+    },
+    marionette: {
+      zone: 'Lower face',
+      title: 'Marionette lines',
+      text: 'Lines running from the corners of the mouth towards the chin, filled to soften a tired look and smooth the transition to the chin.',
+      products: ['mid', 'subq']
+    },
+    chin: {
+      zone: 'Lower face',
+      title: 'Chin',
+      text: 'Projecting the chin and balancing the lower third of the face.',
+      products: ['subq']
+    },
+    jaw: {
+      zone: 'Lower face',
+      title: 'Jawline',
+      text: 'A defined jaw angle and a cleaner transition into the neck.',
+      products: ['subq']
+    },
+    contour: {
+      zone: 'Face frame',
+      title: 'Face contour',
+      text: 'Defining the outer frame of the face from the cheekbones to the jaw for clearer, more balanced features.',
+      products: ['subq']
     }
   };
 
   /* zone geometry and point positions — identical to the home page map */
   var REGIONS = {
-    forehead: '<ellipse class="fzone" cx="51" cy="43.4" rx="13" ry="4"/>',
+    glabella: '<ellipse class="fzone" cx="50.5" cy="55" rx="2.4" ry="3.4"/>',
     temple: '<ellipse class="fzone" cx="73.5" cy="52.6" rx="4.2" ry="6" transform="rotate(12 73.5 52.6)"/><ellipse class="fzone" cx="26.5" cy="52.6" rx="4.2" ry="6" transform="rotate(-12 26.5 52.6)"/>',
-    periorbital: '<ellipse class="fzone" cx="26.6" cy="61" rx="3.8" ry="5.2" transform="rotate(-22 26.6 61)"/><ellipse class="fzone" cx="71.6" cy="60.6" rx="3.8" ry="5.2" transform="rotate(22 71.6 60.6)"/>',
-    cheek: '<ellipse class="fzone" cx="33" cy="75.4" rx="8" ry="6.2"/><ellipse class="fzone" cx="67.5" cy="74.4" rx="8" ry="6.2"/>',
-    smile: '<ellipse class="fzone" cx="41" cy="79.6" rx="2.8" ry="5.2" transform="rotate(-9 41 79.6)"/><ellipse class="fzone" cx="59.5" cy="79.6" rx="2.8" ry="5.2" transform="rotate(9 59.5 79.6)"/>',
-    lips: '<ellipse class="fzone" cx="51.5" cy="85.2" rx="9.6" ry="3.8"/>',
-    jaw: '<path class="fzone fzone--band" d="M28.5 81C30 87.8 34 93 41 96.2 45 98 48.4 98.4 51 98.4c2.6 0 6-.4 10-2.2 7-3.2 11-8.4 12.5-15.2"/>',
-    chin: '<ellipse class="fzone" cx="51" cy="94.6" rx="6.2" ry="4.4"/>',
-    neck: '<ellipse class="fzone" cx="48" cy="101.6" rx="10.5" ry="1.4"/><ellipse class="fzone" cx="47.5" cy="105.8" rx="9.5" ry="1.3"/>'
+    crowsfeet: '<ellipse class="fzone" cx="30.2" cy="60.4" rx="2.6" ry="4.2" transform="rotate(-18 30.2 60.4)"/><ellipse class="fzone" cx="71.2" cy="60.4" rx="2.6" ry="4.2" transform="rotate(18 71.2 60.4)"/>',
+    nose: '<ellipse class="fzone" cx="51.4" cy="67.5" rx="2.6" ry="7.6"/>',
+    cheekbone: '<ellipse class="fzone" cx="31" cy="67.2" rx="5.4" ry="2.5" transform="rotate(-14 31 67.2)"/><ellipse class="fzone" cx="71.4" cy="67.2" rx="5.4" ry="2.5" transform="rotate(14 71.4 67.2)"/>',
+    cheek: '<ellipse class="fzone" cx="37.6" cy="73" rx="5" ry="4.2"/><ellipse class="fzone" cx="65" cy="73" rx="5" ry="4.2"/>',
+    nasolabial: '<ellipse class="fzone" cx="42.4" cy="79.4" rx="2" ry="4.6" transform="rotate(-14 42.4 79.4)"/><ellipse class="fzone" cx="60.4" cy="79.4" rx="2" ry="4.6" transform="rotate(14 60.4 79.4)"/>',
+    perioral: '<ellipse class="fzone" cx="51.6" cy="80.9" rx="5.6" ry="1.3"/><ellipse class="fzone" cx="51.6" cy="90.2" rx="4.6" ry="1.1"/>',
+    corners: '<ellipse class="fzone" cx="42.6" cy="85.6" rx="1.5" ry="1.5"/><ellipse class="fzone" cx="60.6" cy="85.6" rx="1.5" ry="1.5"/>',
+    lips: '<ellipse class="fzone" cx="51.6" cy="85.4" rx="7.4" ry="3.2"/>',
+    marionette: '<ellipse class="fzone" cx="43.6" cy="91.4" rx="1.5" ry="3.4" transform="rotate(14 43.6 91.4)"/><ellipse class="fzone" cx="59.6" cy="91.4" rx="1.5" ry="3.4" transform="rotate(-14 59.6 91.4)"/>',
+    chin: '<ellipse class="fzone" cx="51.4" cy="95.4" rx="4.8" ry="3.2"/>',
+    jaw: '<path class="fzone fzone--band" d="M29.5 82C31 88.4 34.6 93.2 41 96.2 45 98 48.4 98.4 51 98.4c2.6 0 6-.4 10-2.2 6.4-3 10-7.8 11.5-14.2"/>',
+    contour: '<path class="fzone fzone--band" d="M26.6 64.5C26.4 70.5 27.2 75.6 29.2 80.6"/><path class="fzone fzone--band" d="M75.2 64.5C75.4 70.5 74.6 75.6 72.6 80.6"/>'
   };
   var POINTS = [
-    ['forehead', 51.5, 38], ['temple', 72, 46], ['periorbital', 29, 50.5],
-    ['cheek', 33, 62], ['smile', 59.5, 66.5], ['lips', 52, 71],
-    ['jaw', 66, 76], ['chin', 51, 80], ['neck', 47, 88]
+    ['glabella', 50.5, 45.6],
+    ['temple', 73.5, 43.8],
+    ['crowsfeet', 30.2, 50.3],
+    ['nose', 51.4, 56.6],
+    ['cheekbone', 71.4, 56],
+    ['cheek', 37.6, 60.8],
+    ['nasolabial', 60.6, 66],
+    ['perioral', 51.6, 67.4],
+    ['corners', 42.6, 71.3],
+    ['lips', 51.6, 71.8],
+    ['marionette', 59.6, 76.2],
+    ['chin', 51.4, 79.6],
+    ['jaw', 33.6, 76.4],
+    ['contour', 75.6, 63]
   ];
   var tone = function (key) {
     var ps = FACE_POINTS[key].products;
-    return ps.length > 1 ? 'duo' : ps[0];
+    /* two products: Mid + Sub-Q = 'duo', Fine + Mid = 'duo-fm' (half-and-half dot) */
+    if (ps.length === 1) return ps[0];
+    return ps.indexOf('fine') > -1 ? 'duo-fm' : 'duo';
   };
   /* data-product="all" (ReMedium brand page) = the full home-page map; a product key keeps only its zones */
   var mine = PRODUCT === 'all' ? POINTS.slice() : POINTS.filter(function (p) {

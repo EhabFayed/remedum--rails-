@@ -1,0 +1,12 @@
+<%# Treatment areas beside a ReMedium product face map (client list, Dec 2026) — the same zones the map draws
+    (public/assets/js/site.js FACE_POINTS). local: product = "fine" | "mid" | "subq". Texts: content.rm_area_*. %>
+<% areas = {
+     "fine" => %w[glabella crowsfeet perioral corners lips],
+     "mid"  => %w[temple nose cheek nasolabial lips marionette],
+     "subq" => %w[temple nose nasolabial cheekbone jaw chin contour marionette]
+   }.fetch(product) %>
+<ul class="rm-areas">
+  <% areas.each do |key| %>
+  <li class="rm-areas__item"><span class="swatch swatch--<%= product %>" aria-hidden="true"></span><div><b><%= t("content.rm_area_#{key}_title") %></b><span><%= t("content.rm_area_#{key}_text") %></span></div></li>
+  <% end %>
+</ul>
