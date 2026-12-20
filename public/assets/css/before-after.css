@@ -1,6 +1,6 @@
 /* Before / after slider (home + ReMedium page). Self-contained: the home page and the inner pages use
    different stylesheets, so this file carries its own heading styles. */
-.ba-sec{--ba-ink:#0C1A14;--ba-muted:#6E8079;--ba-green:#1CA97C;--ba-brown:#8A5B1E;padding:84px 0 72px;background:#fff}
+.ba-sec{--ba-ink:#0C1A14;--ba-muted:#6E8079;--ba-green:#266239;--ba-brown:#A5722B;padding:84px 0 72px;background:#fff}
 .ba-sec__inner{width:100%;max-width:1290px;margin-inline:auto;padding-inline:24px}
 .ba-sec__head{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
 .ba-sec__eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ba-brown)}
@@ -14,7 +14,7 @@ html[dir="ltr"] .ba-sec__title{font-family:'Archivo','Plus Jakarta Sans',sans-se
 /* the stage shrinks to the visible photo, so the arrows always sit on its edges */
 .ba-stage{position:relative;width:fit-content;max-width:100%}
 .ba{position:relative;aspect-ratio:var(--ratio);width:min(calc(100vw - 48px),calc(72vh * (var(--ratio))),860px);overflow:hidden;border-radius:22px;
-  background:#EEE8E0;box-shadow:0 26px 60px -30px rgba(10,46,34,.45);user-select:none;-webkit-user-select:none;touch-action:pan-y;
+  background:#EEE8E0;box-shadow:0 26px 60px -30px rgba(23,73,39,.45);user-select:none;-webkit-user-select:none;touch-action:pan-y;
   --pos:50%;animation:ba-in .45s ease}
 .ba[hidden]{display:none}
 @keyframes ba-in{from{opacity:0}}

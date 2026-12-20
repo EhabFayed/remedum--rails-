@@ -60,7 +60,7 @@ html[dir="rtl"] .dropdown{left:auto;right:0}
 html[dir="rtl"] .hero__panel{
   right:auto;left:0;
   border-radius:0 var(--r-xl) var(--r-xl) 0;
-  background:radial-gradient(120% 120% at 15% 10%, #14503B 0%, #0C3728 55%, #082419 100%);
+  background:radial-gradient(120% 120% at 15% 10%, #1D522E 0%, #123A1F 55%, #082419 100%);
 }
 html[dir="rtl"] .dots--a{left:auto;right:12%}
 html[dir="rtl"] .dots--b{right:auto;left:6%}
@@ -107,8 +107,8 @@ html[dir="rtl"] .fpop-dur__track{direction:ltr}
 /* ---------- 10. PROCESS ---------- */
 html[dir="rtl"] .process{
   background:
-    radial-gradient(90% 70% at 78% 4%, rgba(31,120,88,.55) 0%, rgba(31,120,88,0) 62%),
-    radial-gradient(130% 130% at 50% 0%, #0E4432 0%, #093225 48%, #04150F 100%);
+    radial-gradient(90% 70% at 78% 4%, rgba(38,98,57,.55) 0%, rgba(38,98,57,0) 62%),
+    radial-gradient(130% 130% at 50% 0%, #0E4432 0%, #123A1F 48%, #04150F 100%);
 }
 html[dir="rtl"] .process__flower--tl{left:auto;right:-104px;transform:rotate(-24deg)}
 html[dir="rtl"] .process__flower--br{right:auto;left:-96px;transform:rotate(158deg)}
