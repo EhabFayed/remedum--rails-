@@ -43,7 +43,10 @@
         <div><dt><%= t('content.hfil_37') %></dt><dd class="lat" dir="ltr">20 mg/mL</dd></div>
         <div><dt><%= t('content.hfil_38') %></dt><dd class="lat" dir="ltr">0.10–0.15 mm</dd></div>
         <div><dt><%= t('content.hfil_39') %></dt><dd><%= t('content.hfil_5_html') %></dd></div>
+              <div><dt><%= t('content.haf_needle') %></dt><dd class="lat" dir="ltr">30G</dd></div>
+        <div><dt><%= t('content.haf_packs') %></dt><dd class="lat" dir="ltr">1.0 / 2.0 mL</dd></div>
       </dl>
+      <div class="hf-areas"><span class="hf-areas__label"><%= t('content.haf_areas') %></span><p><%= t('content.haf_areas_fine') %></p></div>
     </div>
     <div class="hf-slide__media">
       <img src="/assets/img/hafiller-fine-lines-pack.webp" width="1000" height="1000" alt="<%= t('content.hfil_40') %> HA Filler Fine Lines" loading="lazy">
@@ -58,7 +61,10 @@
         <div><dt><%= t('content.hfil_37') %></dt><dd class="lat" dir="ltr">20 mg/mL</dd></div>
         <div><dt><%= t('content.hfil_38') %></dt><dd class="lat" dir="ltr">0.15–0.28 mm</dd></div>
         <div><dt><%= t('content.hfil_39') %></dt><dd><%= t('content.hfil_8_html') %></dd></div>
+              <div><dt><%= t('content.haf_needle') %></dt><dd class="lat" dir="ltr">30G</dd></div>
+        <div><dt><%= t('content.haf_packs') %></dt><dd class="lat" dir="ltr">1.0 / 2.0 mL</dd></div>
       </dl>
+      <div class="hf-areas"><span class="hf-areas__label"><%= t('content.haf_areas') %></span><p><%= t('content.haf_areas_derm') %></p></div>
     </div>
     <div class="hf-slide__media">
       <img src="/assets/img/hafiller-derm-pack.webp" width="1000" height="1000" alt="<%= t('content.hfil_40') %> HA Filler Derm" loading="lazy">
@@ -73,7 +79,10 @@
         <div><dt><%= t('content.hfil_37') %></dt><dd class="lat" dir="ltr">20 mg/mL</dd></div>
         <div><dt><%= t('content.hfil_38') %></dt><dd class="lat" dir="ltr">0.28–0.50 mm</dd></div>
         <div><dt><%= t('content.hfil_39') %></dt><dd><%= t('content.hfil_8_html') %></dd></div>
+              <div><dt><%= t('content.haf_needle') %></dt><dd class="lat" dir="ltr">27G / 26G</dd></div>
+        <div><dt><%= t('content.haf_packs') %></dt><dd class="lat" dir="ltr">0.5 / 1.0 / 2.0 mL</dd></div>
       </dl>
+      <div class="hf-areas"><span class="hf-areas__label"><%= t('content.haf_areas') %></span><p><%= t('content.haf_areas_deep') %></p></div>
     </div>
     <div class="hf-slide__media">
       <img src="/assets/img/hafiller-derm-deep-pack.webp" width="1000" height="1000" alt="<%= t('content.hfil_40') %> HA Filler Derm Deep" loading="lazy">
@@ -88,7 +97,10 @@
         <div><dt><%= t('content.hfil_37') %></dt><dd class="lat" dir="ltr">20 mg/mL</dd></div>
         <div><dt><%= t('content.hfil_38') %></dt><dd class="lat" dir="ltr">0.50–1.25 mm</dd></div>
         <div><dt><%= t('content.hfil_39') %></dt><dd><%= t('content.hfil_13_html') %></dd></div>
+              <div><dt><%= t('content.haf_needle') %></dt><dd class="lat" dir="ltr">23G / 25G</dd></div>
+        <div><dt><%= t('content.haf_packs') %></dt><dd class="lat" dir="ltr">1.5 / 10 / 20 mL</dd></div>
       </dl>
+      <div class="hf-areas"><span class="hf-areas__label"><%= t('content.haf_areas') %></span><p><%= t('content.haf_areas_plus') %></p></div>
     </div>
     <div class="hf-slide__media">
       <img src="/assets/img/hafiller-derm-plus-pack.webp" width="1000" height="1000" alt="<%= t('content.hfil_40') %> HA Filler Derm Plus" loading="lazy">
@@ -103,10 +115,33 @@
         <div><dt><%= t('content.hfil_37') %></dt><dd class="lat" dir="ltr">20 mg/mL</dd></div>
         <div><dt><%= t('content.hfil_38') %></dt><dd class="lat" dir="ltr">1.25–2.00 mm</dd></div>
         <div><dt><%= t('content.hfil_39') %></dt><dd><%= t('content.hfil_13_html') %></dd></div>
+              <div><dt><%= t('content.haf_needle') %></dt><dd class="lat" dir="ltr">23G / 25G</dd></div>
+        <div><dt><%= t('content.haf_packs') %></dt><dd class="lat" dir="ltr">2.0 / 10 / 20 mL</dd></div>
       </dl>
+      <div class="hf-areas"><span class="hf-areas__label"><%= t('content.haf_areas') %></span><p><%= t('content.haf_areas_sub') %></p></div>
     </div>
     <div class="hf-slide__media">
       <img src="/assets/img/hafiller-sub-skin-pack.webp" width="1000" height="1000" alt="<%= t('content.hfil_40') %> HA Filler Sub Skin" loading="lazy">
+    </div>
+  </div>
+</div></section>
+
+<%# Manufacturing technology + gel features (client doc "HA Filler: المعلومات المطلوب إضافتها", Dec 2026) %>
+<section class="section"><div class="container">
+  <div class="pi-split">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow"><i></i><%= t('content.haf_tech_eyebrow') %></span>
+        <h2 class="sec-title"><%= t('content.haf_tech_title') %></h2>
+      </div>
+      <p class="pi-text"><%= t('content.haf_tech_text') %></p>
+      <p class="pi-badge"><span><%= t('content.haf_patent_label') %></span><b class="lat" dir="ltr">ZL 2012 1 0372786.0</b></p>
+    </div>
+    <div class="pi-panel">
+      <h3 class="pi-panel__title"><%= t('content.haf_feat_title') %></h3>
+      <ul class="pi-checks">
+        <% (1..6).each do |n| %><li><%= t("content.haf_feat_#{n}") %></li><% end %>
+      </ul>
     </div>
   </div>
 </div></section>
@@ -120,6 +155,47 @@
 </div>
   <div class="grid grid-3" style="gap:18px">
     <div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_42') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_43') %><br><span class="lat" dir="ltr">Cross-linked Sodium Hyaluronate</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_37') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_44_html') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_45') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_46') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_38') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_47_html') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_48') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_49') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_50') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_51') %></p></div>
+  </div>
+  <h3 class="pi-subtitle"><%= t('content.haf_table_title') %></h3>
+  <div class="pi-table-wrap">
+    <table class="pi-table">
+      <thead><tr><th scope="col"><%= t('content.haf_table_product') %></th><th scope="col"><%= t('content.haf_needle') %></th><th scope="col"><%= t('content.haf_packs') %></th></tr></thead>
+      <tbody>
+        <% [["Fine Lines", "30G", "1.0 / 2.0 mL"], ["Derm", "30G", "1.0 / 2.0 mL"], ["Derm Deep", "27G / 26G", "0.5 / 1.0 / 2.0 mL"], ["Derm Plus", "23G / 25G", "1.5 / 10 / 20 mL"], ["Sub Skin", "23G / 25G", "2.0 / 10 / 20 mL"]].each do |name, needle, packs| %>
+        <tr><th scope="row" class="lat" dir="ltr"><%= name %></th><td class="lat" dir="ltr"><%= needle %></td><td class="lat" dir="ltr"><%= packs %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="section--mint"><div class="container">
+  <div class="pi-split">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow"><i></i><%= t('content.haf_safety_eyebrow') %></span>
+        <h2 class="sec-title"><%= t('content.haf_safety_title') %></h2>
+      </div>
+      <p class="pi-text"><%= t('content.haf_safety_text') %></p>
+    </div>
+    <figure class="pi-fig"><img src="<%= static_asset("/assets/img/hafiller-info/reactions-2-weeks.webp") %>" width="762" height="408" loading="lazy" alt="<%= t('content.haf_safety_alt') %>"><figcaption><%= t('content.haf_safety_cap') %></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.haf_clin_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.haf_clin_title') %></h2>
+  </div>
+  <p class="pi-text pi-text--wide"><%= t('content.haf_clin_text') %></p>
+  <ul class="pi-stats">
+    <li><b class="lat" dir="ltr">600+</b><span><%= t('content.haf_stat_cases') %></span></li>
+    <li><b class="lat" dir="ltr">96.67%</b><span><%= t('content.haf_stat_12w') %></span></li>
+    <li><b class="lat" dir="ltr">86.67%</b><span><%= t('content.haf_stat_54w') %></span></li>
+  </ul>
+  <div class="pi-figs">
+    <figure class="pi-fig"><img src="<%= static_asset("/assets/img/hafiller-info/clinical-cases.webp") %>" width="532" height="648" loading="lazy" alt="<%= t('content.haf_cases_alt') %>"><figcaption><%= t('content.haf_cases_cap') %></figcaption></figure>
+    <figure class="pi-fig"><img src="<%= static_asset("/assets/img/hafiller-info/maintenance-rate.webp") %>" width="661" height="497" loading="lazy" alt="<%= t('content.haf_rate_alt') %>"><figcaption><%= t('content.haf_rate_cap') %></figcaption></figure>
   </div>
 </div></section>
 

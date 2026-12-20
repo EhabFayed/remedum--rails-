@@ -75,6 +75,30 @@
   </div>
 </div></section>
 
+<%# Hairont product file (client doc "Hairont: المعلومات المطلوب إضافتها", Dec 2026): mechanism, SH, quality %>
+<section class="section"><div class="container">
+  <h3 class="pi-subtitle"><%= t('content.hrt_mech_title') %></h3>
+  <div class="pi-cards pi-cards--4">
+    <% (1..4).each do |n| %><div class="pi-card"><span class="pi-card__no lat">0<%= n %></span><h4><%= t("content.hrt_mech_#{n}_t") %></h4><p><%= t("content.hrt_mech_#{n}") %></p></div><% end %>
+  </div>
+  <div class="pi-split pi-split--top">
+    <div class="pi-panel">
+      <h3 class="pi-panel__title"><%= t('content.hrt_sh_title') %></h3>
+      <p class="pi-text"><%= t('content.hrt_sh_text') %></p>
+      <ul class="pi-defs">
+        <% (1..3).each do |n| %><li><b><%= t("content.hrt_sh_#{n}_t") %></b><span><%= t("content.hrt_sh_#{n}") %></span></li><% end %>
+      </ul>
+    </div>
+    <div class="pi-panel">
+      <h3 class="pi-panel__title"><%= t('content.hrt_q_title') %></h3>
+      <ul class="pi-checks">
+        <% (1..3).each do |n| %><li><%= t("content.hrt_q_#{n}") %></li><% end %>
+      </ul>
+      <figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/hairont-info/quality.webp") %>" width="696" height="596" loading="lazy" alt="<%= t('content.hrt_q_alt') %>"></figure>
+    </div>
+  </div>
+</div></section>
+
 <section class="section"><div class="container">
   
 <div class="sec-head">
@@ -83,7 +107,116 @@
   
 </div>
   <div class="grid grid-3" style="gap:18px">
-    <div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_74') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_75') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_42') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_76') %><br><span class="lat" dir="ltr">Sodium Hyaluronate</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_63') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_77') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_37') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">10 mg/mL</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_78') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">1.0 / 2.0 / 2.5 / 3.0 / 4.0 / 5.0 / 6.0 / 8.0 / 10 / 15 / 18 / 20 mL</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_79') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_80') %><br><span class="lat" dir="ltr">Steam Sterilized</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_81') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_82') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_83') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_84') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_50') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_85') %></p></div>
+    <div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_74') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_75') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_42') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_76') %><br><span class="lat" dir="ltr">Sodium Hyaluronate</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_63') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_77') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_37') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">10 mg/mL</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_78') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">1.0 / 2.0 / 2.5 / 3.0 / 4.0 / 5.0 / 6.0 / 8.0 / 10 / 15 / 17 / 50 mL</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_79') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_80') %><br><span class="lat" dir="ltr">Steam Sterilized</span><br><%= t('content.hrt_reuse') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_81') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_82') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_83') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_84') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_50') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_85') %></p></div>
+  </div>
+</div></section>
+
+<section class="section--mint"><div class="container">
+  <div class="pi-split">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow"><i></i><%= t('content.hrt_dose_eyebrow') %></span>
+        <h2 class="sec-title"><%= t('content.hrt_dose_title') %></h2>
+      </div>
+      <p class="pi-text"><%= t('content.hrt_dose_text') %></p>
+      <p class="pi-badge"><b class="lat" dir="ltr">1–50 mL</b><span><%= t('content.hrt_dose_range') %></span></p>
+    </div>
+    <figure class="pi-fig"><img src="<%= static_asset("/assets/img/hairont-info/packs.webp") %>" width="644" height="386" loading="lazy" alt="<%= t('content.hrt_packs_alt') %>"></figure>
+  </div>
+  <div class="pi-cards pi-cards--2">
+    <div class="pi-card"><h4><%= t('content.hrt_dose_abd_t') %></h4><p><%= t('content.hrt_dose_abd') %></p></div>
+    <div class="pi-card"><h4><%= t('content.hrt_dose_nerve_t') %></h4><p><%= t('content.hrt_dose_nerve') %></p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.hrt_ops_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.hrt_ops_title') %></h2>
+  </div>
+  <p class="pi-text pi-text--wide"><%= t('content.hrt_ops_intro') %></p>
+  <ol class="pi-ops">
+    <% (1..9).each do |n| %><li><%= t("content.hrt_op_#{n}") %></li><% end %>
+  </ol>
+  <p class="pi-note"><%= t('content.hrt_ops_more') %></p>
+</div></section>
+
+<section class="section--mint"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.hrt_safe_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.hrt_safe_title') %></h2>
+  </div>
+  <div class="pi-cards pi-cards--3">
+    <% (1..3).each do |n| %><div class="pi-card"><h4><%= t("content.hrt_safe_#{n}_t") %></h4><p><%= t("content.hrt_safe_#{n}") %></p></div><% end %>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.hrt_clin_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.hrt_clin_title') %></h2>
+  </div>
+  <h3 class="pi-subtitle"><%= t('content.hrt_clin_sub') %></h3>
+  <div class="pi-studies">
+    <article class="pi-study"><div><span class="pi-card__no lat">01</span><h4><%= t('content.hrt_st_1_t') %></h4><p><%= t('content.hrt_st_1') %></p></div><figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/hairont-info/study-tendon.webp") %>" width="774" height="559" loading="lazy" alt="<%= t('content.hrt_st_chart_alt') %>"></figure></article>
+    <article class="pi-study"><div><span class="pi-card__no lat">02</span><h4><%= t('content.hrt_st_2_t') %></h4><p><%= t('content.hrt_st_2') %></p></div><figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/hairont-info/study-thyroid.webp") %>" width="740" height="491" loading="lazy" alt="<%= t('content.hrt_st_chart_alt') %>"></figure></article>
+    <article class="pi-study"><div><span class="pi-card__no lat">03</span><h4><%= t('content.hrt_st_3_t') %></h4><p><%= t('content.hrt_st_3') %></p></div><figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/hairont-info/study-abdominal.webp") %>" width="748" height="515" loading="lazy" alt="<%= t('content.hrt_st_chart_alt') %>"></figure></article>
+    <article class="pi-study"><div><span class="pi-card__no lat">04</span><h4><%= t('content.hrt_st_4_t') %></h4><p><%= t('content.hrt_st_4') %></p></div><figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/hairont-info/study-lumbar.webp") %>" width="754" height="456" loading="lazy" alt="<%= t('content.hrt_st_chart_alt') %>"></figure></article>
+    <article class="pi-study pi-study--text"><div><span class="pi-card__no lat">05</span><h4><%= t('content.hrt_st_5_t') %></h4><p><%= t('content.hrt_st_5') %></p></div></article>
+    <article class="pi-study pi-study--text"><div><span class="pi-card__no lat">06</span><h4><%= t('content.hrt_st_6_t') %></h4><p><%= t('content.hrt_st_6') %></p></div></article>
+  </div>
+  <aside class="pi-quote">
+    <span class="pi-quote__badge"><%= t('content.hrt_expert_badge') %></span>
+    <h3><%= t('content.hrt_expert_title') %></h3>
+    <p><%= t('content.hrt_expert_text') %></p>
+  </aside>
+  <h3 class="pi-subtitle"><%= t('content.hrt_animal_title') %></h3>
+  <p class="pi-text pi-text--wide"><%= t('content.hrt_animal_text') %></p>
+  <div class="pi-table-wrap">
+    <table class="pi-table pi-table--num">
+      <caption class="pi-table__cap"><%= t('content.hrt_animal_caption') %></caption>
+      <thead><tr><th scope="col"><%= t('content.hrt_animal_day') %></th><th scope="col"><%= t('content.hrt_animal_ctrl') %></th><th scope="col"><%= t('content.hrt_animal_low') %> <span class="lat" dir="ltr">(5 mg)</span></th><th scope="col"><%= t('content.hrt_animal_mid') %> <span class="lat" dir="ltr">(15 mg)</span></th><th scope="col"><%= t('content.hrt_animal_high') %> <span class="lat" dir="ltr">(30 mg)</span></th></tr></thead>
+      <tbody>
+        <% [["d7", %w[87.5% 62.5% 75% 75%]], ["d14", %w[75% 62.5% 62.5% 50%]], ["d21", %w[87.5% 87.5% 62.5% 37.5%]]].each do |day, vals| %>
+        <tr><th scope="row"><%= t("content.hrt_animal_#{day}") %></th><% vals.each do |v| %><td class="lat" dir="ltr"><%= v %></td><% end %></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="pi-note"><%= t('content.hrt_animal_note') %></p>
+</div></section>
+
+<section class="section--mint"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.hrt_reg_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.hrt_reg_title') %></h2>
+  </div>
+  <div class="pi-split pi-split--top">
+    <div class="pi-panel">
+      <dl class="pi-reg">
+        <div><dt><%= t('content.hrt_reg_no_label') %></dt><dd class="lat" dir="ltr">20223140103</dd></div>
+        <div><dt><%= t('content.hrt_reg_maker_label') %></dt><dd><span class="lat" dir="ltr">Zhejiang Jingjia Medical Technology Co., Ltd.</span><small><%= t('content.hrt_reg_maker_note') %></small></dd></div>
+        <div><dt><%= t('content.hrt_reg_addr_label') %></dt><dd class="lat" dir="ltr">No.1288-86 Jingwu Road, Linjiang Street, Qiantang District, Hangzhou, Zhejiang, China</dd></div>
+        <div><dt><%= t('content.hrt_reg_phone_label') %></dt><dd class="lat" dir="ltr">0571-89987999</dd></div>
+        <div><dt><%= t('content.hrt_reg_cert_label') %></dt><dd><%= t('content.hrt_reg_cert') %></dd></div>
+      </dl>
+      <ul class="pi-checks">
+        <% (1..4).each do |n| %><li><%= t("content.hrt_reg_#{n}") %></li><% end %>
+      </ul>
+    </div>
+    <figure class="pi-fig"><img src="<%= static_asset("/assets/img/hairont-info/certificates.webp") %>" width="810" height="482" loading="lazy" alt="<%= t('content.hrt_cert_alt') %>"></figure>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="pi-split">
+    <div>
+      <h2 class="sec-title pi-title"><%= t('content.hrt_safer_title') %></h2>
+      <ul class="pi-checks">
+        <% (1..7).each do |n| %><li><%= t("content.hrt_safer_#{n}") %></li><% end %>
+      </ul>
+    </div>
+    <figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/hairont-info/worldwide.webp") %>" width="810" height="861" loading="lazy" alt="<%= t('content.hrt_world_alt') %>"></figure>
   </div>
 </div></section>
 
