@@ -20,9 +20,7 @@
   background:var(--green,#266239);color:#fff;
 }
 .site-footer .logo__mark svg{width:16px;height:16px}
-.site-footer .logo__text{display:flex;flex-direction:column;line-height:1.2;font-size:inherit;letter-spacing:0;white-space:normal;color:#fff}
-.site-footer .logo__text b{font-family:var(--ff-d,'Cairo','IBM Plex Sans Arabic',sans-serif);font-size:16.5px;font-weight:800;color:#fff}
-.site-footer .logo__text i{font-style:normal;font-family:var(--ff-lat,'Archivo','Cairo',sans-serif);font-size:9.5px;letter-spacing:.22em;color:var(--brown-300,#D4A76A);font-weight:700}
+.site-footer .logo__word{display:block;width:auto;height:40px}
 .site-footer__about p{font-size:13px;line-height:1.9;color:rgba(255,255,255,.6);margin:16px 0}
 .site-footer__about ul{display:flex;flex-direction:column;gap:9px;list-style:none;margin:0;padding:0}
 .site-footer__about li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.8;color:rgba(255,255,255,.62)}

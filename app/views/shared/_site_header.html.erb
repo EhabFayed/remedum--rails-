@@ -4,8 +4,8 @@
   <div class="site-header__inner">
     <a class="logo logo--brand" href="<%= locale_path("") %>">
       <span class="logo__mark logo__mark--img"><img src="<%= static_asset("/assets/img/logo-mark-2026.webp") %>" width="161" height="224" alt="" aria-hidden="true"></span>
-      <%# same lockup as the home pages: two-tone name + the other language beneath %>
-      <span class="logo__stack"><% if I18n.locale == :ar %><span class="logo__text"><span class="logo__r">جذور</span> <span class="logo__u">الجمال</span></span><i class="logo__sub" lang="en" dir="ltr">BEAUTY ROOTS</i><% else %><span class="logo__text"><span class="logo__u">BEAUTY</span> <span class="logo__r">ROOTS</span></span><i class="logo__sub" lang="ar" dir="rtl">جذور الجمال</i><% end %></span>
+      <%# the name as drawn in the client's logo file (Dec 2026); same artwork in both languages %>
+      <img class="logo__word" src="<%= static_asset("/assets/img/logo-word-2026.webp") %>" width="660" height="197" alt="<%= t("site.brand") %> — <%= t("site.brand_sub") %>">
     </a>
     <nav class="nav" aria-label="<%= t("site.actions.main_nav") %>">
       <button type="button" class="nav__search" data-search-open><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span><%= t("site.search.placeholder") %></span></button>
