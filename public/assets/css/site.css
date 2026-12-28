@@ -2600,12 +2600,6 @@ html[dir="rtl"] .qslider__arrow svg{transform:scaleX(-1)}
 .mdm-cmp__img-row img{display:block;width:auto;max-width:100%;height:auto;max-height:84px;margin-inline:auto}
 .mdm-cmp__img-row--pattern img{max-height:150px}
 
-.mdm-tech__split--result{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
-.mdm-tech__split--result p.mdm-tech__intro{margin:0}
-.mdm-result{background:var(--green-900);color:#fff;border-radius:var(--r-lg);padding:30px 30px 28px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-card)}
-.mdm-result__label{font-size:12.5px;font-weight:700;color:var(--brown-300)}
-.mdm-result__value{font-family:var(--ff-d);font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1.25}
-.mdm-result__note{font-size:13px;color:rgba(255,255,255,.72);line-height:1.7}
 
 .mdm-stages{padding:44px 0 8px;border-top:1px solid var(--line)}
 .mdm-stages__title{font-family:var(--ff-d);font-size:clamp(20px,2.1vw,26px);font-weight:800;color:var(--green-900);margin:0 0 22px}
@@ -2616,7 +2610,7 @@ html[dir="rtl"] .qslider__arrow svg{transform:scaleX(-1)}
 @media (max-width:992px){
   .mdm__intro{grid-template-columns:minmax(0,1fr);gap:28px}
   .mdm__circle{width:100%;max-width:320px;margin-inline:auto}
-  .mdm-tech__split,.mdm-tech__split--result{grid-template-columns:minmax(0,1fr);gap:24px}
+  .mdm-tech__split{grid-template-columns:minmax(0,1fr);gap:24px}
   .mdm-fig--photo{position:static}
   .mdm-stages__hint{display:block}
 }
@@ -2681,12 +2675,14 @@ html[dir="rtl"] .qslider__arrow svg{transform:scaleX(-1)}
 .pi-cards--3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pi-cards--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pi-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px 22px 20px}
-.pi-card h4{font-family:var(--ff-d);font-size:15.5px;font-weight:800;color:var(--green-900);margin:0 0 8px;line-height:1.5}
+.pi-card h4,.pi-card__t{font-family:var(--ff-d);font-size:15.5px;font-weight:800;color:var(--green-900);margin:0 0 8px;line-height:1.5}
 .pi-card p{font-size:13.5px;line-height:1.95;color:var(--ink-2);margin:0}
 .pi-card__no{display:inline-block;font-size:13px;font-weight:800;color:var(--brown);margin-bottom:8px}
 .pi-ops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:op}
 .pi-ops li{counter-increment:op;display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.8;color:var(--ink-2)}
 .pi-ops li::before{content:counter(op);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sand-2);border:1px solid var(--sand-line);font-family:var(--ff-lat);font-size:12.5px;font-weight:800;color:var(--brown)}
+/* a last row holding one item spans the row instead of leaving two gaps */
+@media (min-width:993px){ .pi-ops li:last-child:nth-child(3n+1){grid-column:1/-1} }
 .pi-studies{display:flex;flex-direction:column;gap:14px}
 .pi-study{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
 .pi-study--text{grid-template-columns:minmax(0,1fr)}
@@ -2730,3 +2726,32 @@ html[dir="rtl"] .qslider__arrow svg{transform:scaleX(-1)}
 .pi-reg dd small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
 @media (max-width:640px){ .pi-reg > div{grid-template-columns:minmax(0,1fr);gap:2px} }
 html[dir="rtl"] .pi-reg dd[dir="ltr"],html[dir="rtl"] .pi-reg dd > [dir="ltr"]{text-align:right}
+
+/* ---------- GynWell + OVDs product info (client docs, Dec 2026): extends the .pi- blocks above ---------- */
+.pi-card__src{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-style:normal;font-size:12px;line-height:1.8;color:var(--muted)}
+.pi-card__num{display:block;font-size:30px;font-weight:800;line-height:1.2;color:var(--brown);text-align:start;margin-bottom:6px}
+.pi-card .pi-card__val{font-size:16px;font-weight:700}
+.pi-ops--steps{grid-template-columns:minmax(0,1fr)}
+.pi-fig--tall img{width:auto;max-width:100%;max-height:560px;margin-inline:auto}
+.pi-fig--wide{margin-top:18px;padding:22px}
+.pi-panel--warn{margin-top:28px;background:var(--sand-2);border-color:var(--sand-line)}
+.pi-panel--warn .pi-text:last-child{margin-bottom:0}
+.pi-panel .pi-maker{font-size:17px;font-weight:800;color:var(--green-900);margin:0 0 8px;text-align:start}
+html[dir="rtl"] .pi-maker,html[dir="rtl"] .pi-card__num,html[dir="rtl"] .pi-stats b[dir="ltr"]{text-align:right}
+.pi-reg:last-child > div:last-child{border-bottom:0;padding-bottom:0}
+.pi-reg a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pdp-hero__media--pack{background:#fff}
+.pdp-hero__media--pack img{object-fit:contain;padding:34px 24px 24px}
+@media (min-width:993px){
+  .pi-ops--steps li:last-child:nth-child(3n+1){grid-column:auto}
+  .pi-checks--2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+}
+@media (max-width:640px){
+  .pi-table--slim{min-width:0;font-size:13px}
+  .pi-table--slim th,.pi-table--slim td{padding:11px 10px}
+  .pi-fig--wide{padding:12px}
+  .pi-fig--tall img{max-height:440px}
+  /* eight small certificates in one strip: swipe it at a readable size */
+  .pi-fig--scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pi-fig--scroll img{width:900px;max-width:none}
+}

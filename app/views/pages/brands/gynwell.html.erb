@@ -36,6 +36,18 @@
   </div>
 </div></section>
 
+<%# GynWell product file (client doc "GynWell: المعلومات المطلوب إضافتها", Dec 2026): procedures, application, precautions %>
+<section class="section"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.gyn_ops_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.gyn_ops_title') %></h2>
+  </div>
+  <p class="pi-text pi-text--wide"><%= t('content.gyn_ops_intro') %></p>
+  <ol class="pi-ops">
+    <% (1..6).each do |n| %><li><%= t("content.gyn_op_#{n}") %></li><% end %>
+  </ol>
+</div></section>
+
 <section class="section--mint"><div class="container">
   
 <div class="sec-head">
@@ -47,6 +59,52 @@
     <div class="card"><p style="font-size:13.5px;line-height:2"><%= t('content.hfil_97') %></p></div>
     <div class="card"><p style="font-size:13.5px;line-height:2"><%= t('content.hfil_98') %></p></div>
   </div>
+  <div class="pi-cards pi-cards--4" style="margin-top:18px">
+    <% (1..4).each do |n| %><div class="pi-card"><span class="pi-card__no lat">0<%= n %></span><h3 class="pi-card__t"><%= t("content.gyn_mech_#{n}_t") %></h3><p><%= t("content.gyn_mech_#{n}") %></p></div><% end %>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="pi-split">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow"><i></i><%= t('content.gyn_use_eyebrow') %></span>
+        <h2 class="sec-title"><%= t('content.gyn_use_title') %></h2>
+      </div>
+      <ol class="pi-ops pi-ops--steps">
+        <% (1..3).each do |n| %><li><%= t("content.gyn_use_#{n}") %></li><% end %>
+      </ol>
+      <p class="pi-note"><%= t('content.gyn_use_note') %></p>
+    </div>
+    <figure class="pi-fig pi-fig--tall"><img src="<%= static_asset("/assets/img/gynwell-info/application.webp") %>" width="909" height="1405" loading="lazy" alt="<%= t('content.gyn_use_alt') %>"></figure>
+  </div>
+  <div class="pi-panel pi-panel--warn">
+    <h3 class="pi-panel__title"><%= t('content.gyn_warn_title') %></h3>
+    <p class="pi-text"><%= t('content.gyn_warn_1') %></p>
+    <p class="pi-text"><%= t('content.gyn_warn_2') %></p>
+  </div>
+</div></section>
+
+<section class="section--mint"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.gyn_gel_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.gyn_gel_title') %></h2>
+  </div>
+  <ul class="pi-stats">
+    <li><b class="lat" dir="ltr">2.1+</b><span><%= t('content.gyn_stat_mw') %></span></li>
+    <li><b class="lat" dir="ltr">165,741</b><span><%= t('content.gyn_stat_visc') %></span></li>
+    <li><b class="lat" dir="ltr">7–14</b><span><%= t('content.gyn_stat_days') %></span></li>
+  </ul>
+  <div class="pi-split pi-split--top">
+    <div class="pi-panel">
+      <ul class="pi-checks">
+        <% (1..5).each do |n| %><li><%= t("content.gyn_gel_#{n}") %></li><% end %>
+      </ul>
+      <h3 class="pi-panel__title" style="margin-top:24px"><%= t('content.gyn_stay_title') %></h3>
+      <p class="pi-text" style="margin-bottom:0"><%= t('content.gyn_stay') %></p>
+    </div>
+    <figure class="pi-fig"><img src="<%= static_asset("/assets/img/gynwell-info/gel-properties.webp") %>" width="932" height="876" loading="lazy" alt="<%= t('content.gyn_gel_alt') %>"></figure>
+  </div>
 </div></section>
 
 <section class="section"><div class="container">
@@ -57,7 +115,89 @@
   
 </div>
   <div class="grid grid-3" style="gap:18px">
-    <div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_74') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_99') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_42') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_43') %><br><span class="lat" dir="ltr">Cross-linked Sodium Hyaluronate</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_37') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">10 mg/mL</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_100') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">BDDE Cross-linking Technology</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_101') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_102') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_79') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_103') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_83') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_104') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_105') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_106') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_50') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_107') %></p></div>
+    <div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_74') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_99') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_42') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_43') %><br><span class="lat" dir="ltr">Cross-linked Sodium Hyaluronate</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_37') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">10 mg/mL</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_100') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">BDDE Cross-linking Technology</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_101') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_102') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_79') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_103') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_83') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_104') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_105') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_106') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.hfil_50') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.hfil_107') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.gyn_spec_sizes_t') %></h4><p style="font-size:12.5px;line-height:2"><span class="lat" dir="ltr">1 / 2 / 2.5 / 3 / 4 / 5 / 6 / 8 mL</span></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.gyn_spec_shelf_t') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.gyn_spec_shelf') %></p></div><div class="card"><h4 class="card__title" style="font-size:15px"><%= t('content.gyn_spec_pack_t') %></h4><p style="font-size:12.5px;line-height:2"><%= t('content.gyn_spec_pack') %></p></div>
+  </div>
+  <div class="pi-split" style="margin-top:28px">
+    <div class="pi-panel">
+      <h3 class="pi-panel__title"><%= t('content.gyn_reg_title') %></h3>
+      <p class="pi-text"><%= t('content.gyn_reg_text') %></p>
+      <dl class="pi-reg" style="margin-bottom:0">
+        <div><dt><%= t('content.gyn_reg_no') %></dt><dd class="lat" dir="ltr">20233141570</dd></div>
+      </dl>
+    </div>
+    <figure class="pi-fig pi-fig--tall"><img src="<%= static_asset("/assets/img/gynwell-info/pack.webp") %>" width="837" height="1408" loading="lazy" alt="<%= t('content.gyn_pack_alt') %>"></figure>
+  </div>
+</div></section>
+
+<section class="section--mint"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.gyn_tech_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.gyn_tech_title') %></h2>
+  </div>
+  <p class="pi-text pi-text--wide"><%= t('content.gyn_tech_intro') %></p>
+  <div class="pi-cards pi-cards--3">
+    <% (1..3).each do |n| %><div class="pi-card"><h3 class="pi-card__t"><%= t("content.gyn_tech_#{n}_t") %></h3><p><%= t("content.gyn_tech_#{n}") %></p></div><% end %>
+  </div>
+  <figure class="pi-fig pi-fig--wide"><img src="<%= static_asset("/assets/img/gynwell-info/technology.webp") %>" width="1332" height="379" loading="lazy" alt="<%= t('content.gyn_tech_alt') %>"></figure>
+  <h3 class="pi-subtitle"><%= t('content.gyn_safe_title') %></h3>
+  <div class="pi-panel">
+    <ul class="pi-checks pi-checks--2">
+      <% (1..5).each do |n| %><li><%= t("content.gyn_safe_#{n}") %></li><% end %>
+    </ul>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.gyn_clin_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.gyn_clin_title') %></h2>
+  </div>
+  <div class="pi-split pi-split--top" style="margin-top:0">
+    <div>
+      <ul class="pi-defs">
+        <% %w[design sites n end].each do |k| %><li><b><%= t("content.gyn_clin_#{k}_t") %></b><span><%= t("content.gyn_clin_#{k}") %></span></li><% end %>
+      </ul>
+    </div>
+    <figure class="pi-fig"><img src="<%= static_asset("/assets/img/gynwell-info/clinical-afs.webp") %>" width="932" height="704" loading="lazy" alt="<%= t('content.gyn_clin_alt') %>"></figure>
+  </div>
+  <div class="pi-table-wrap" style="margin-top:22px">
+    <table class="pi-table pi-table--num pi-table--slim">
+      <thead><tr><th scope="col"><%= t('content.gyn_clin_col_g') %></th><th scope="col"><%= t('content.gyn_clin_col_pre') %></th><th scope="col"><%= t('content.gyn_clin_col_post') %></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><%= t('content.gyn_clin_ctrl') %></th><td class="lat" dir="ltr">8.2</td><td class="lat" dir="ltr">2.1</td></tr>
+        <tr><th scope="row"><span class="lat" dir="ltr">GynWell</span></th><td class="lat" dir="ltr">8.4</td><td class="lat" dir="ltr">1.9</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pi-note"><%= t('content.gyn_clin_note') %></p>
+  <h3 class="pi-subtitle"><%= t('content.gyn_animal_title') %></h3>
+  <article class="pi-study"><div><p><%= t('content.gyn_animal') %></p></div><figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/gynwell-info/animal-study.webp") %>" width="932" height="714" loading="lazy" alt="<%= t('content.gyn_animal_alt') %>"></figure></article>
+</div></section>
+
+<section class="section--mint"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.gyn_exp_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.gyn_exp_title') %></h2>
+  </div>
+  <div class="pi-cards pi-cards--3">
+    <% (1..3).each do |n| %><div class="pi-card"><h3 class="pi-card__t"><%= t("content.gyn_exp_#{n}_t") %></h3><p><%= t("content.gyn_exp_#{n}") %></p><cite class="pi-card__src"><%= t("content.gyn_exp_#{n}_s") %></cite></div><% end %>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.pi_maker_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.pi_maker_title') %></h2>
+  </div>
+  <div class="pi-panel">
+    <dl class="pi-reg">
+      <div><dt><%= t('content.hrt_reg_maker_label') %></dt><dd><span class="lat" dir="ltr">Zhejiang Jingjia Medical Technology Co., Ltd.</span></dd></div>
+      <div><dt><%= t('content.pi_maker_web') %></dt><dd class="lat" dir="ltr"><a href="http://www.jingjiayl.com" target="_blank" rel="noopener nofollow">www.jingjiayl.com</a></dd></div>
+      <div><dt><%= t('content.hrt_reg_phone_label') %></dt><dd class="lat" dir="ltr">+86-571-89987999</dd></div>
+    </dl>
+    <ul class="pi-checks">
+      <% (1..4).each do |n| %><li><%= t("content.gyn_mk_#{n}") %></li><% end %>
+    </ul>
   </div>
 </div></section>
 

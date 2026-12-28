@@ -112,17 +112,12 @@
 </div></section>
 
 <section class="section--mint"><div class="container">
-  <div class="pi-split">
-    <div>
-      <div class="sec-head">
-        <span class="eyebrow"><i></i><%= t('content.hrt_dose_eyebrow') %></span>
-        <h2 class="sec-title"><%= t('content.hrt_dose_title') %></h2>
-      </div>
-      <p class="pi-text"><%= t('content.hrt_dose_text') %></p>
-      <p class="pi-badge"><b class="lat" dir="ltr">1–50 mL</b><span><%= t('content.hrt_dose_range') %></span></p>
-    </div>
-    <figure class="pi-fig"><img src="<%= static_asset("/assets/img/hairont-info/packs.webp") %>" width="644" height="386" loading="lazy" alt="<%= t('content.hrt_packs_alt') %>"></figure>
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.hrt_dose_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.hrt_dose_title') %></h2>
   </div>
+  <p class="pi-text pi-text--wide"><%= t('content.hrt_dose_text') %></p>
+  <p class="pi-badge" style="margin-top:0"><b class="lat" dir="ltr">1–50 mL</b><span><%= t('content.hrt_dose_range') %></span></p>
   <div class="pi-cards pi-cards--2">
     <div class="pi-card"><h4><%= t('content.hrt_dose_abd_t') %></h4><p><%= t('content.hrt_dose_abd') %></p></div>
     <div class="pi-card"><h4><%= t('content.hrt_dose_nerve_t') %></h4><p><%= t('content.hrt_dose_nerve') %></p></div>
@@ -136,7 +131,7 @@
   </div>
   <p class="pi-text pi-text--wide"><%= t('content.hrt_ops_intro') %></p>
   <ol class="pi-ops">
-    <% (1..9).each do |n| %><li><%= t("content.hrt_op_#{n}") %></li><% end %>
+    <% (1..10).each do |n| %><li><%= t("content.hrt_op_#{n}") %></li><% end %>
   </ol>
   <p class="pi-note"><%= t('content.hrt_ops_more') %></p>
 </div></section>

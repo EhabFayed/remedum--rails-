@@ -21,7 +21,7 @@
         <% why_slides.each_with_index do |s, i| %>
         <article class="whys__slide" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= why_slides.size %>">
           <div class="whys__media">
-            <img src="/assets/img/<%= s[:img] %>.webp" width="1600" height="1100" loading="<%= i.zero? ? 'eager' : 'lazy' %>" decoding="async" alt="<%= t("content.whys_#{s[:key]}_alt") %>">
+            <img src="<%= static_asset("/assets/img/#{s[:img]}.webp") %>" width="1600" height="1100" loading="<%= i.zero? ? 'eager' : 'lazy' %>" decoding="async" alt="<%= t("content.whys_#{s[:key]}_alt") %>">
             <span class="whys__num" aria-hidden="true"><%= format('%02d', i + 1) %></span>
           </div>
           <div class="whys__body">

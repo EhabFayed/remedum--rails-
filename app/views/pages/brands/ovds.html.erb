@@ -3,7 +3,8 @@
 <% content_for :nav_active, 'brands' %>
 
 
-<section class="page-hero"><div class="container"><div class="page-hero__inner">
+<section class="page-hero"><div class="container"><div class="page-hero__inner hero-split pdp-hero">
+  <div>
   
 <div class="crumbs">
   <a href="<%= locale_path("") %>"><%= t('content.brands_76') %></a><span class="sep"><%= t('content.brands_80') %></span><a href="<%= locale_path("brands") %>"><%= t('content.brands_77') %></a><span class="sep"><%= t('content.brands_80') %></span><span class="here"><span class="lat" dir="ltr">OVDs</span></span>
@@ -11,6 +12,10 @@
   <h1 class="page-title"><%= t('content.brands_282_html') %></h1>
   <p class="page-hero__lead"><%= t('content.brands_281') %></p>
   <div class="page-hero__chips"><span class="chip"><%= t('content.brands_283') %></span><span class="chip chip--green"><span class="lat" dir="ltr">Ophthalmic Viscosurgical Devices (OVDs)</span></span></div>
+  </div>
+  <div class="arch-media pdp-hero__media pdp-hero__media--pack">
+    <img src="<%= static_asset("/assets/img/ovds-info/pack.webp") %>" alt="<%= t('content.ovd_pack_alt') %>" width="1032" height="1278">
+  </div>
 </div></div></section>
 
 <section class="section"><div class="container">
@@ -39,6 +44,94 @@
       </ul>
     </div>
   </div>
+  <div class="pi-cards pi-cards--3" style="margin-top:18px">
+    <% %w[conc size act].each do |k| %><div class="pi-card"><h3 class="pi-card__t"><%= t("content.ovd_#{k}_t") %></h3><p class="pi-card__val"><%= t("content.ovd_#{k}") %></p></div><% end %>
+  </div>
+</div></section>
+
+<%# OVDs catalogue (client doc "OVDs: المعلومات المطلوب إضافتها", Dec 2026) %>
+<section class="section--mint"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.ovd_use_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.ovd_use_title') %></h2>
+  </div>
+  <ol class="pi-ops">
+    <% (1..6).each do |n| %><li><%= t("content.ovd_use_#{n}") %></li><% end %>
+  </ol>
+  <h3 class="pi-subtitle"><%= t('content.ovd_perf_title') %></h3>
+  <ul class="pi-stats">
+    <li><b class="lat" dir="ltr">86%</b><span><%= t('content.ovd_perf_1') %></span></li>
+    <li><b class="lat" dir="ltr">98.2%</b><span><%= t('content.ovd_perf_2') %></span></li>
+    <li><b class="lat" dir="ltr">57.5%</b><span><%= t('content.ovd_perf_3') %></span></li>
+  </ul>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.ovd_clin_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.ovd_clin_title') %></h2>
+  </div>
+  <p class="pi-badge" style="margin:0 0 18px"><%= t('content.ovd_clin_pop') %></p>
+  <p class="pi-text pi-text--wide"><%= t('content.ovd_clin_text') %></p>
+  <div class="pi-cards pi-cards--2">
+    <div class="pi-panel">
+      <h3 class="pi-panel__title"><%= t('content.ovd_loss_t') %></h3>
+      <div class="pi-table-wrap">
+      <table class="pi-table pi-table--num pi-table--slim">
+        <thead><tr><th scope="col"><%= t('content.ovd_col_period') %></th><th scope="col"><%= t('content.ovd_col_treat') %></th><th scope="col"><%= t('content.ovd_col_ctrl') %></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><%= t('content.ovd_w1') %></th><td class="lat" dir="ltr">4%</td><td class="lat" dir="ltr">17.5%</td></tr>
+          <tr><th scope="row"><%= t('content.ovd_w3') %></th><td class="lat" dir="ltr">3.30%</td><td class="lat" dir="ltr">11.60%</td></tr>
+        </tbody>
+      </table>
+    </div>
+      <figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/ovds-info/cell-loss.webp") %>" width="932" height="822" loading="lazy" alt="<%= t('content.ovd_loss_alt') %>"></figure>
+    </div>
+    <div class="pi-panel">
+      <h3 class="pi-panel__title"><%= t('content.ovd_comp_t') %></h3>
+      <div class="pi-table-wrap">
+      <table class="pi-table pi-table--num pi-table--slim">
+        <thead><tr><th scope="col"><%= t('content.ovd_col_comp') %></th><th scope="col"><%= t('content.ovd_col_treat') %></th><th scope="col"><%= t('content.ovd_col_ctrl') %></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><%= t('content.ovd_hem') %></th><td class="lat" dir="ltr">5.4%</td><td class="lat" dir="ltr">16.20%</td></tr>
+          <tr><th scope="row"><%= t('content.ovd_chor') %></th><td class="lat" dir="ltr">2.70%</td><td class="lat" dir="ltr">10.50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+      <figure class="pi-fig pi-fig--flat"><img src="<%= static_asset("/assets/img/ovds-info/complications.webp") %>" width="932" height="854" loading="lazy" alt="<%= t('content.ovd_comp_alt') %>"></figure>
+    </div>
+  </div>
+  <h3 class="pi-subtitle"><%= t('content.ovd_iop_title') %></h3>
+  <p class="pi-text pi-text--wide"><%= t('content.ovd_iop_text') %></p>
+  <div class="pi-table-wrap">
+      <table class="pi-table pi-table--num pi-table--slim">
+        <thead><tr><th scope="col"><%= t('content.ovd_col_period') %></th><th scope="col"><%= t('content.ovd_iop_treat') %></th><th scope="col"><%= t('content.ovd_iop_ctrl') %></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><%= t('content.ovd_pre') %></th><td class="lat" dir="ltr">18.2</td><td class="lat" dir="ltr">17.7</td></tr>
+          <tr><th scope="row"><%= t('content.ovd_d1') %></th><td class="lat" dir="ltr">9.3</td><td class="lat" dir="ltr">6.6</td></tr>
+          <tr><th scope="row"><%= t('content.ovd_w1') %></th><td class="lat" dir="ltr">7.2</td><td class="lat" dir="ltr">6.7</td></tr>
+          <tr><th scope="row"><%= t('content.ovd_m3') %></th><td class="lat" dir="ltr">14.3</td><td class="lat" dir="ltr">13.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  <figure class="pi-fig pi-fig--wide"><img src="<%= static_asset("/assets/img/ovds-info/iop.webp") %>" width="1332" height="621" loading="lazy" alt="<%= t('content.ovd_iop_alt') %>"></figure>
+</div></section>
+
+<section class="section--mint"><div class="container">
+  <div class="sec-head">
+    <span class="eyebrow"><i></i><%= t('content.pi_maker_eyebrow') %></span>
+    <h2 class="sec-title"><%= t('content.pi_maker_title') %></h2>
+  </div>
+  <div class="pi-panel">
+    <p class="pi-maker lat" dir="ltr">Zhejiang Jingjia Medical Technology Co., Ltd.</p>
+    <p class="pi-text" style="margin-bottom:0"><%= t('content.ovd_mk_intro') %></p>
+  </div>
+  <div class="pi-cards pi-cards--4" style="margin-top:14px">
+    <% %w[19+ 40+ 60+ 700+].each.with_index(1) do |v, n| %><div class="pi-card"><b class="pi-card__num lat" dir="ltr"><%= v %></b><h3 class="pi-card__t"><%= t("content.ovd_mk_#{n}_t") %></h3><p><%= t("content.ovd_mk_#{n}") %></p></div><% end %>
+  </div>
+  <h3 class="pi-subtitle"><%= t('content.ovd_mk_acc_t') %></h3>
+  <p class="pi-text pi-text--wide"><%= t('content.ovd_mk_acc') %></p>
+  <figure class="pi-fig pi-fig--wide pi-fig--scroll"><img src="<%= static_asset("/assets/img/ovds-info/certificates.webp") %>" width="1632" height="283" loading="lazy" alt="<%= t('content.ovd_cert_alt') %>"></figure>
 </div></section>
 
 <section class="section section--last"><div class="container">
