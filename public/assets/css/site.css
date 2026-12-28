@@ -2719,7 +2719,6 @@ html[dir="rtl"] .pi-reg dd[dir="ltr"],html[dir="rtl"] .pi-reg dd > [dir="ltr"]{t
 .pi-panel .pi-maker{font-size:17px;font-weight:800;color:var(--green-900);margin:0 0 8px;text-align:start}
 html[dir="rtl"] .pi-maker,html[dir="rtl"] .pi-card__num,html[dir="rtl"] .pi-stats b[dir="ltr"]{text-align:right}
 .pi-reg:last-child > div:last-child{border-bottom:0;padding-bottom:0}
-.pi-reg a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pdp-hero__media--pack{background:#fff}
 .pdp-hero__media--pack img{object-fit:contain;padding:34px 24px 24px}
 @media (min-width:993px){
